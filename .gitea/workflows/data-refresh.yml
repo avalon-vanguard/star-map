@@ -50,7 +50,7 @@ jobs:
       # from an archive that times out under load. Same for van Leeuwen's Hipparcos reduction
       # (2007), whose parallax errors fetchStars requires. The key follows gaia.ts, where the
       # queries are written: a modified query is downloaded again.
-      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           path: |
             tools/etl/.cache/gaia-dr3-*.csv

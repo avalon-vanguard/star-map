@@ -33,8 +33,8 @@ export PATH=/opt/node/bin:$PATH
 
 **2. Playwright browser.** The pinned `@playwright/test` (1.62.1) wants Chromium revision 1234;
 this container ships 1194, under a different internal layout. Do **not** run
-`npx playwright install` (the environment blocks browser downloads). Shim the expected path
-instead — needed only for `npm run e2e`, not for the driver:
+`pnpm exec playwright install` (the environment blocks browser downloads). Shim the expected path
+instead — needed only for `pnpm run e2e`, not for the driver:
 
 ```bash
 mkdir -p /opt/pw-browsers/chromium_headless_shell-1234/chrome-headless-shell-linux64
@@ -46,7 +46,7 @@ touch /opt/pw-browsers/chromium_headless_shell-1234/INSTALLATION_COMPLETE
 ## Install
 
 ```bash
-PATH=/opt/node/bin:$PATH npm ci        # ~25s
+PATH=/opt/node/bin:$PATH pnpm install --frozen-lockfile  # ~25s
 ```
 
 ## Run (agent path) — the driver
@@ -125,7 +125,7 @@ stars named from inside a system (`.map-label--ghost`); it is absent where there
 ## Run (human path)
 
 ```bash
-PATH=/opt/node/bin:$PATH npm start -- --port=4300
+PATH=/opt/node/bin:$PATH pnpm start --port=4300
 ```
 
 Serves on <http://localhost:4300>. Useless headless on its own — there is no display to look at.
@@ -135,11 +135,11 @@ already-running server and leaves it alone on exit).
 ## Test
 
 ```bash
-PATH=/opt/node/bin:$PATH npm test                    # 527 tests, 31 files, ~6s
-PATH=/opt/node/bin:$PATH npm run build               # ~12s
-PATH=/opt/node/bin:$PATH npm run etl:typecheck
-PATH=/opt/node/bin:$PATH npm run e2e:typecheck
-PATH=/opt/node/bin:$PATH npm run e2e -- --workers=1  # 6 tests, 3 files, ~2.3m
+PATH=/opt/node/bin:$PATH pnpm test                    # 527 tests, 31 files, ~6s
+PATH=/opt/node/bin:$PATH pnpm run build               # ~12s
+PATH=/opt/node/bin:$PATH pnpm run etl:typecheck
+PATH=/opt/node/bin:$PATH pnpm run e2e:typecheck
+PATH=/opt/node/bin:$PATH pnpm run e2e --workers=1  # 6 tests, 3 files, ~2.3m
 ```
 
 `--workers=1` on the e2e suite is **not optional here** — see Gotchas.
@@ -151,10 +151,10 @@ the site is served at <https://projects.avalonvanguard.com/star-map/>. To reprod
 
 ```bash
 export PATH=/opt/node/bin:$PATH
-npm run build -- --base-href "/star-map/"
+pnpm run build --base-href "/star-map/"
 ```
 
-`--base-href` is the one thing that differs from a plain `npm run build`, because the site is served
+`--base-href` is the one thing that differs from a plain `pnpm run build`, because the site is served
 from a subdirectory rather than a domain root: `DataLoaderService` fetches its catalogues with
 relative URLs (`assets/data/stars.bin`), which resolve against `<base>` rather than the current
 path. Get it wrong and a deep link asks for `/body/assets/data/stars.bin`.
@@ -172,7 +172,7 @@ The weekly data refresh is `.gitea/workflows/data-refresh.yml`; it pushes to `ma
   `PATH` finds the _older_ one, and `package.json#engines` requires `^22.22.3`. `ng serve` then
   dies with "Node.js version v22.22.2 detected" and nothing else. The names invert what you'd
   guess — `/opt/node` is newer than `/opt/node22`.
-- **`npm run e2e` fails at full parallelism**, passing 4 of 6. The two camera-flight specs time
+- **`pnpm run e2e` fails at full parallelism**, passing 4 of 6. The two camera-flight specs time
   out when four browsers share a software rasterizer. The same specs pass alone and pass with
   `--workers=1`. It is CPU contention, not a broken test — don't "fix" the specs.
 - **Never stop the dev server with `pkill -f`.** It matches against every process's full command
@@ -211,12 +211,12 @@ The weekly data refresh is `.gitea/workflows/data-refresh.yml`; it pushes to `ma
 
 ## Troubleshooting
 
-| Symptom                                                                                | Fix                                                                               |
-| -------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| `Node.js version v22.22.2 detected. The Angular CLI requires...`                       | `export PATH=/opt/node/bin:$PATH`                                                 |
-| `browserType.launch: Executable doesn't exist at .../chromium_headless_shell-1234/...` | Apply the browser shim in Prerequisites. Do **not** run `npx playwright install`. |
-| e2e: 2 specs time out on camera flights                                                | Add `-- --workers=1`                                                              |
-| Your shell exits with code 144 while cleaning up                                       | A `pkill -f` matched your own command line. Use `fuser -k 4300/tcp`.              |
-| Screenshot is entirely black                                                           | Scene never initialized — check the driver's `[pageerror]` lines.                 |
-| `Top-level await is currently not supported with the "cjs" output format`              | Name the script `.mjs` (or `.mts`) and keep it inside the repo.                   |
-| Driver hangs at "starting dev server"                                                  | Another server holds port 4300: `fuser -k 4300/tcp`, or pass `--port=4301`.       |
+| Symptom                                                                                | Fix                                                                                     |
+| -------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| `Node.js version v22.22.2 detected. The Angular CLI requires...`                       | `export PATH=/opt/node/bin:$PATH`                                                       |
+| `browserType.launch: Executable doesn't exist at .../chromium_headless_shell-1234/...` | Apply the browser shim in Prerequisites. Do **not** run `pnpm exec playwright install`. |
+| e2e: 2 specs time out on camera flights                                                | Add `-- --workers=1`                                                                    |
+| Your shell exits with code 144 while cleaning up                                       | A `pkill -f` matched your own command line. Use `fuser -k 4300/tcp`.                    |
+| Screenshot is entirely black                                                           | Scene never initialized — check the driver's `[pageerror]` lines.                       |
+| `Top-level await is currently not supported with the "cjs" output format`              | Name the script `.mjs` (or `.mts`) and keep it inside the repo.                         |
+| Driver hangs at "starting dev server"                                                  | Another server holds port 4300: `fuser -k 4300/tcp`, or pass `--port=4301`.             |

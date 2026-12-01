@@ -41,7 +41,7 @@ export default defineConfig({
     // In CI the production build: minified, without the dev build's source maps, it leaves the
     // runner's CPUs to Chromium's software rasterizer; on the dev build 4 of 17 tests still timed
     // out with one browser (Gitea run 417).
-    command: `npm run start -- --port=4300${process.env.CI ? ' --configuration=production' : ''}`,
+    command: `pnpm run start --port=4300${process.env.CI ? ' --configuration=production' : ''}`,
     url: 'http://localhost:4300',
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,

@@ -18,19 +18,19 @@ The source of a small Claude Code plugin also lives here — see [Plugins](#plug
 ## Running it
 
 ```bash
-npm install
-npm start          # dev server on http://localhost:4200
-npm run build      # production bundle into dist/
+pnpm install
+pnpm start          # dev server on http://localhost:4200
+pnpm run build      # production bundle into dist/
 ```
 
 Requires the Node version in `package.json`'s Angular toolchain range (Node 22.22.3+ or 24.15+).
 
 ```bash
-npm test               # unit/component tests (Vitest, jsdom)
-npm run e2e            # end-to-end tests (Playwright + Chromium) — see e2e/README.md
-npm run etl            # refresh the astronomical datasets — see below
-npm run etl:typecheck  # type-check the ETL scripts (they build separately from the app)
-npm run e2e:typecheck
+pnpm test               # unit/component tests (Vitest, jsdom)
+pnpm run e2e            # end-to-end tests (Playwright + Chromium) — see e2e/README.md
+pnpm run etl            # refresh the astronomical datasets — see below
+pnpm run etl:typecheck  # type-check the ETL scripts (they build separately from the app)
+pnpm run e2e:typecheck
 ```
 
 ## What's in it
@@ -217,7 +217,7 @@ camera reaches the catalogued 50 pc the real stars occupy.
 
 ## Data pipeline
 
-`npm run etl` runs `tools/etl/build.ts`, which fetches each source, writes the static assets,
+`pnpm run etl` runs `tools/etl/build.ts`, which fetches each source, writes the static assets,
 then validates the combined output. Raw responses are cached under `tools/etl/.cache/`, so
 re-runs are cheap and offline-friendly; set `ETL_FORCE_REFRESH=1` to bypass the cache.
 
@@ -252,7 +252,7 @@ the reader cannot drift apart.
 
 ### On aggregating other surveys
 
-`tools/etl/sources/registry.ts` lists every catalogue the pipeline knows about, and `npm run etl`
+`tools/etl/sources/registry.ts` lists every catalogue the pipeline knows about, and `pnpm run etl`
 prints it. Sources are wired in by role, because the roles are not interchangeable:
 
 | Source                   | Role       | What it adds                                                                                |

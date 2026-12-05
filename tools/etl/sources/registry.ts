@@ -4,7 +4,7 @@ import { StarSource } from './star-sources';
 /**
  * Every catalogue this pipeline knows about, wired in or not, with an honest note on each.
  *
- * Kept as data so `npm run etl` can print what it actually used rather than what a README claims
+ * Kept as data so `pnpm run etl` can print what it actually used rather than what a README claims
  * it uses. The four unimplemented entries are not placeholders for missing work: three of them
  * cannot contribute stars to a 3D map at all, for the reason recorded against each.
  */

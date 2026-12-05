@@ -41,9 +41,19 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
-          cache: npm
 
-      - run: npm ci
+      # pnpm comes from packageManager (one version source); its store is cached on the lockfile.
+      - run: npm i -g "pnpm@$(node -p "require('./package.json').packageManager.split('@')[1].split('+')[0]")"
+
+      - id: pnpm-store
+        run: echo "path=$(pnpm store path)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: ${{ steps.pnpm-store.outputs.path }}
+          key: pnpm-${{ hashFiles('pnpm-lock.yaml') }}
+
+      - run: pnpm install --frozen-lockfile
 
       # Gaia DR3 is a frozen release: the same query returns the same bytes, so its
       # responses carry over from one run to the next instead of being downloaded again every week
@@ -60,7 +70,7 @@ jobs:
       # The other sources are read live on this fresh runner. A failed download fails
       # the run, on purpose: no refresh is better than a partial one.
       - name: Rebuild the datasets
-        run: npm run etl
+        run: pnpm run etl
 
       - name: Detect a real change
         id: diff

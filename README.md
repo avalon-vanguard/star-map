@@ -222,7 +222,7 @@ then validates the combined output. Raw responses are cached under `tools/etl/.c
 re-runs are cheap and offline-friendly; set `ETL_FORCE_REFRESH=1` to bypass the cache.
 
 Every Monday, [`.gitea/workflows/data-refresh.yml`](.gitea/workflows/data-refresh.yml) re-runs the ETL on
-Gitea and, if the catalogues changed, tests, builds, commits to `main` and triggers the Openship deploy.
+Gitea and, if the catalogues changed, tests, builds and opens a pull request to `main`; merging it triggers the deploy.
 It commits this README and `src/index.html` with the data: the ETL rewrites the counts they state
 from the assets it has just written (`tools/etl/lib/public-counts.ts`), and fails if a phrase it
 stamps has been reworded away.

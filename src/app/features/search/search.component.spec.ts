@@ -273,7 +273,7 @@ describe('SearchComponent', () => {
       const list = element.querySelector('[role="listbox"]')!;
       expect(field().getAttribute('aria-expanded')).toBe('true');
       expect(field().getAttribute('aria-controls')).toBe(list.id);
-      expect(options().length).toBe(2);
+      expect(options()).toHaveLength(2);
       expect(status.textContent?.trim()).toBe('Matches 2');
 
       await type('zzzzz');

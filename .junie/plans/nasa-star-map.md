@@ -71,7 +71,7 @@ The repository currently contains only an unrelated Claude Code plugin marketpla
 
 ### Data Pipeline (ETL)
 
-`tools/etl/` (Node + TypeScript, run via `npm run etl`):
+`tools/etl/` (Node + TypeScript, run via `pnpm run etl`):
 
 - `fetchStars.ts` — downloads the HYG database (Hipparcos/Yale/Gliese combined catalog), converts RA/Dec/parallax → Cartesian XYZ (parsecs), filters by distance cutoff, packs into a binary `Float32Array` buffer (`stars.bin`) + a small `stars-index.json` (id, name, spectral type, magnitude, buffer offset).
 - `fetchSolarSystem.ts` — queries JPL Horizons/SSD for planets/major moons, extracts orbital elements, writes `bodies.json`.
@@ -281,7 +281,7 @@ An Angular app boots and renders an empty Three.js scene via WebGPURenderer with
 
 ### ✓ Step 2: Build the NASA/astronomy data ETL pipeline
 
-Running `npm run etl` produces the static data files consumed by the app.
+Running `pnpm run etl` produces the static data files consumed by the app.
 
 - Implement `tools/etl/fetchStars.ts` to download the HYG catalog and convert RA/Dec/parallax to XYZ (parsecs) via `shared/astro/coordinates.ts`, packing results into `stars.bin` + `stars-index.json`.
 - Implement `tools/etl/fetchSolarSystem.ts` to pull orbital elements for solar-system bodies from JPL Horizons/SSD into `bodies.json`.

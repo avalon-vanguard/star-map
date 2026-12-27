@@ -1,19 +1,19 @@
 # End-to-end tests (Playwright)
 
 These tests run the real Angular dev server in a real Chromium browser, covering interactions
-that unit/component tests (under `src/**/*.spec.ts`, run via `npm test`) can only approximate
+that unit/component tests (under `src/**/*.spec.ts`, run via `pnpm test`) can only approximate
 under jsdom — most importantly the galaxy↔system **camera-flight transitions** (real WebGPU/
 WebGL2 initialization + raycaster picking) and cross-view **search navigation**.
 
 ## Running
 
 ```bash
-npm run e2e             # headless run against a freshly started dev server
-npx playwright test --ui # interactive UI mode
-npx playwright show-report
+pnpm run e2e             # headless run against a freshly started dev server
+pnpm exec playwright test --ui # interactive UI mode
+pnpm exec playwright show-report
 ```
 
-`playwright.config.ts` starts `npm run start -- --port=4300` automatically and waits for it to
+`playwright.config.ts` starts `pnpm run start --port=4300` automatically and waits for it to
 respond before running the suite (`webServer.reuseExistingServer` is `true` outside CI, so an
 already-running `ng serve` on port 4300 is reused instead of starting a second one). Port 4300
 is used instead of the Angular CLI's conventional 4200 to avoid colliding with an unrelated

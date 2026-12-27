@@ -5,10 +5,13 @@
 FROM node:22-alpine AS build
 WORKDIR /src
 # .npmrc: the @avalon-vanguard scope (shared config) comes from the Gitea registry, readable without a token
-COPY package.json package-lock.json .npmrc ./
-RUN npm ci
+COPY package.json .npmrc ./
+# pnpm version comes from packageManager: one source of truth
+RUN npm i -g "pnpm@$(node -p "require('./package.json').packageManager.split('@')[1].split('+')[0]")"
+COPY pnpm-lock.yaml pnpm-workspace.yaml ./
+RUN pnpm install --frozen-lockfile
 COPY . .
-RUN npm run build -- --base-href /star-map/
+RUN pnpm run build --base-href /star-map/
 
 FROM nginx:1.31-alpine
 COPY nginx.conf /etc/nginx/conf.d/default.conf

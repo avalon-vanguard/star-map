@@ -14,10 +14,10 @@
     "e2e": "playwright test",
     "e2e:typecheck": "tsc -p e2e/tsconfig.json --noEmit",
     "worker:typecheck": "tsc -p tsconfig.worker.json --noEmit",
-    "typecheck": "npm run etl:typecheck && npm run e2e:typecheck && npm run worker:typecheck"
+    "typecheck": "pnpm run etl:typecheck && pnpm run e2e:typecheck && pnpm run worker:typecheck"
   },
   "private": true,
-  "packageManager": "npm@11.21.1",
+  "packageManager": "pnpm@12.29.0",
   "engines": {
     "node": "^22.22.3 || ^24.15.0 || >=26.0.0"
   },
@@ -36,12 +36,12 @@
     "@angular/build": "^22.0.6",
     "@angular/cli": "^22.0.6",
     "@angular/compiler-cli": "^22.0.0",
-    "@avalon-vanguard/config": "^1.0.0",
+    "@avalon-vanguard/config": "^2.0.0",
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.61.1",
     "@tailwindcss/postcss": "^4.3.2",
     "@types/node": "^26.1.1",
-    "@types/three": "^0.185.1",
+    "@types/three": "^0.187.0",
     "@vitest/coverage-v8": "^4.1.11",
     "angular-eslint": "^22.5.0",
     "eslint": "^10.10.0",

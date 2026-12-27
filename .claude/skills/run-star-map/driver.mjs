@@ -9,7 +9,7 @@
  * Flags: --out=DIR (default /tmp/star-map-shots)  --stars=N (default 12000)
  *        --port=N (default 4300)  --keep-server  --headed
  *
- * Why this exists rather than `npm start` + look at a window: the container is headless, the
+ * Why this exists rather than `pnpm start` + look at a window: the container is headless, the
  * scene is WebGL rendered by a software rasterizer, and the app only reaches its interesting
  * states (system view, galactic scale) after multi-second camera flights that have to be waited
  * on rather than slept through. See SKILL.md.

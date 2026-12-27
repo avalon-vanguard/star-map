@@ -28,7 +28,8 @@ jobs:
       coverage: true
       runs-on: big
       timeout-minutes: 45
-    secrets: inherit
+    secrets:
+      REGISTRY_READ_TOKEN: ${{ secrets.REGISTRY_READ_TOKEN }}
 
   # Lighthouse on the production build (avalon-vanguard/ci, lighthouse.yml): accessibility and
   # best practices are gated at the default 0.9, on the median of 3 runs. Performance is not

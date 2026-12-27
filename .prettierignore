@@ -2,3 +2,6 @@
 src/assets/data/
 # Synced from avalon-vanguard/ci, formatted there
 AGENTS.md
+# pnpm-workspace.yaml head is synced from avalon-vanguard/ci (byte-identical); the lockfile is generated
+pnpm-lock.yaml
+pnpm-workspace.yaml
